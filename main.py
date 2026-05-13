@@ -3,6 +3,8 @@ from constants import *
 from logger import log_state
 from player import *
 from circleshape import *
+from asteroidfield import AsteroidField
+from asteroid import Asteroid
 
 def main():
     VERSION = pygame.version.ver
@@ -14,8 +16,13 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+    asteroidfield = pygame.sprite.Group()
+    AsteroidField.containers = (updatable)
+    Asteroid.containers = (asteroids, updatable, drawable)
     Player.containers = (updatable, drawable)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    asteroid1 = AsteroidField()
 
     while True:
         log_state()
