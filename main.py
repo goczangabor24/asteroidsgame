@@ -1,10 +1,12 @@
 import pygame
 from constants import *
 from logger import log_state
+from logger import log_event
 from player import *
 from circleshape import *
 from asteroidfield import AsteroidField
 from asteroid import Asteroid
+import sys
 
 def main():
     VERSION = pygame.version.ver
@@ -30,6 +32,13 @@ def main():
             if event.type == pygame.QUIT:
                 return
         updatable.update(dt)
+        for object in asteroids:
+            if object.collides_with(player):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+            else:
+                pass
         screen.fill("black")
         for players in drawable:
             players.draw(screen)
